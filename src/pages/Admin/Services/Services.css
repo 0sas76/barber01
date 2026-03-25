@@ -1,0 +1,15 @@
+.cat-filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+.services-manage-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 20px; }
+.svc-manage-card { overflow: hidden; }
+.svc-img-placeholder { height: 120px; background: linear-gradient(135deg, #1a1a1a, #2a2020); display: flex; align-items: center; justify-content: center; color: var(--text-muted); position: relative; }
+.popular-badge { position: absolute; top: 10px; right: 10px; }
+.svc-card-body { padding: 16px; }
+.svc-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.svc-card-name { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.svc-card-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 12px; }
+.svc-card-footer { display: flex; justify-content: space-between; align-items: center; }
+.svc-card-price { font-size: 18px; font-weight: 700; }
+.svc-card-dur { font-size: 12px; color: var(--text-muted); }
+.popular-check { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--text-secondary); cursor: pointer; }
+.popular-check input { width: 16px; height: 16px; accent-color: var(--accent-gold); cursor: pointer; }
+.form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }

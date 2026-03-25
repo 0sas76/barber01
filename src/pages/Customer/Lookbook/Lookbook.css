@@ -1,0 +1,107 @@
+.lookbook-page { padding: 48px 0 80px; }
+.lookbook-header { margin-bottom: 32px; }
+.lookbook-title { font-size: 36px; font-weight: 800; margin-bottom: 8px; }
+.lookbook-subtitle { color: var(--text-secondary); font-size: 15px; }
+
+.lookbook-controls {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.search-wrapper {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+}
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.search-input { padding-left: 44px !important; }
+
+.cat-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.cat-tab {
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  background: transparent;
+  border: 1.5px solid var(--border-default);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.cat-tab:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
+.cat-tab.active {
+  background: rgba(201,168,76,0.12);
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+}
+
+.lookbook-count {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.lookbook-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: 20px;
+}
+
+.hair-card { overflow: hidden; cursor: pointer; transition: all var(--transition-base); }
+.hair-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); border-color: var(--border-default); }
+
+.hair-card-img {
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.hair-icon { font-size: 48px; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.5)); }
+.hair-card-cat { position: absolute; top: 10px; left: 10px; }
+.hair-like-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border: none;
+}
+.hair-like-btn:hover, .hair-like-btn.liked { color: #e74c3c; background: rgba(231,76,60,0.15); }
+.hair-like-btn.liked { color: #e74c3c; }
+
+.hair-card-body { padding: 14px; }
+.hair-card-name { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.hair-card-meta { display: flex; align-items: center; gap: 8px; }
+.heart-count { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text-muted); }
+
+.lookbook-empty {
+  text-align: center;
+  padding: 60px;
+  color: var(--text-muted);
+}

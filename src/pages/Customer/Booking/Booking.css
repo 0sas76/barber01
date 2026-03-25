@@ -1,0 +1,333 @@
+.booking-page { padding: 48px 0 80px; }
+.booking-title { font-size: 32px; font-weight: 800; margin-bottom: 36px; }
+
+/* Steps */
+.booking-steps {
+  display: flex;
+  align-items: center;
+  margin-bottom: 40px;
+  gap: 0;
+}
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.step-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--border-default);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--bg-secondary);
+  transition: all var(--transition-base);
+}
+.step-item.active .step-num {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+  background: rgba(201,168,76,0.1);
+}
+.step-item.done .step-num {
+  background: var(--accent-gold);
+  border-color: var(--accent-gold);
+  color: #000;
+}
+.step-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color var(--transition-fast);
+}
+.step-item.active .step-label { color: var(--accent-gold); }
+.step-item.done .step-label { color: var(--text-secondary); }
+.step-line {
+  flex: 1;
+  height: 2px;
+  background: var(--border-default);
+  min-width: 40px;
+  max-width: 80px;
+  margin: 0 8px;
+  transition: background var(--transition-base);
+}
+.step-item.done ~ .step-item .step-line { background: var(--accent-gold); }
+
+.booking-content { min-height: 400px; }
+.step-title { font-size: 20px; font-weight: 700; margin-bottom: 24px; }
+
+/* Service Select */
+.service-select-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+}
+.service-select-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  cursor: pointer;
+  position: relative;
+  border: 1.5px solid var(--border-subtle);
+  transition: all var(--transition-base);
+}
+.service-select-card:hover { border-color: var(--accent-gold-dark); }
+.service-select-card.selected { border-color: var(--accent-gold); background: rgba(201,168,76,0.05); }
+.ssc-icon { flex-shrink: 0; color: var(--accent-gold); margin-top: 2px; }
+.ssc-name { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.ssc-price { font-size: 17px; font-weight: 700; color: var(--accent-gold); margin: 6px 0 2px; }
+.ssc-dur { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text-muted); }
+.ssc-check {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 24px;
+  height: 24px;
+  background: var(--accent-gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000;
+}
+
+/* Barber Select */
+.barber-select-grid {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.barber-select-card {
+  width: 180px;
+  flex: 0 0 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px;
+  cursor: pointer;
+  position: relative;
+  border: 1.5px solid var(--border-subtle);
+  text-align: center;
+  transition: all var(--transition-base);
+  gap: 6px;
+}
+.barber-select-card:hover { border-color: var(--accent-gold-dark); }
+.barber-select-card.selected { border-color: var(--accent-gold); background: rgba(201,168,76,0.05); }
+.barber-av-circle { border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.bsc-name { font-size: 14px; font-weight: 700; }
+.bsc-spec { font-size: 11px; color: var(--text-secondary); }
+.bsc-rating { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text-secondary); }
+.bsc-exp { font-size: 11px; color: var(--text-muted); }
+.bsc-check {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 22px;
+  height: 22px;
+  background: var(--accent-gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000;
+}
+
+/* Schedule */
+.schedule-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 28px;
+}
+.schedule-grid > div {
+  min-width: 0; /* Prevents grid item from expanding beyond viewport due to nested overflow */
+}
+.schedule-section-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+/* Custom Inline Calendar */
+.custom-calendar {
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  margin-bottom: 24px;
+}
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.cal-nav-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  background: transparent;
+  border: 1px solid var(--border-default);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.cal-nav-btn:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
+.cal-month-title { font-size: 15px; font-weight: 700; color: var(--text-primary); text-transform: capitalize; }
+
+.calendar-grid-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.calendar-grid-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+.cal-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.cal-day:hover:not(.empty):not(.disabled) {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+}
+.cal-day.selected {
+  background: var(--accent-gold);
+  color: #000;
+  font-weight: 700;
+  border-color: var(--accent-gold);
+}
+.cal-day.today {
+  border-color: var(--border-subtle);
+  background: rgba(255,255,255,0.05);
+  color: var(--accent-gold);
+}
+.cal-day.disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+.cal-day.empty { pointer-events: none; border: none; }
+
+.time-section { margin-top: 0; }
+.time-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.time-chip {
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-default);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.time-chip:hover:not(.booked) { border-color: var(--accent-gold); color: var(--accent-gold); }
+.time-chip.selected { background: var(--accent-gold); border-color: var(--accent-gold); color: #000; font-weight: 700; }
+.time-chip.booked { opacity: 0.3; cursor: not-allowed; text-decoration: line-through; }
+
+.schedule-options { display: flex; flex-direction: column; gap: 16px; }
+.schedule-card { padding: 16px 18px; border-radius: var(--radius-lg); }
+.notif-card { display: flex; align-items: center; gap: 12px; }
+.notif-info { flex: 1; }
+.notif-title { font-size: 14px; font-weight: 600; }
+.notif-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.notif-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border: none;
+}
+.notif-toggle.on { background: rgba(39,174,96,0.15); color: #2ecc71; border: 1px solid rgba(39,174,96,0.3); }
+.notif-toggle.off { background: var(--bg-elevated); color: var(--text-muted); border: 1px solid var(--border-default); }
+
+/* Booking Summary */
+.booking-summary { padding: 20px; border-radius: var(--radius-lg); }
+.bs-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--accent-gold); margin-bottom: 14px; }
+.bs-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-secondary); margin-bottom: 8px; }
+.bs-row strong { color: var(--text-primary); }
+.bs-row.total { font-size: 16px; }
+.bs-row.total strong { font-size: 18px; }
+.bs-divider { border-top: 1px solid var(--border-gold); margin: 12px 0; }
+.bs-note { font-size: 11px; color: var(--text-muted); margin-top: 10px; text-align: center; }
+
+/* Nav Buttons */
+.booking-nav { display: flex; justify-content: space-between; margin-top: 36px; }
+
+/* Done state */
+.booking-done {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+}
+.done-card {
+  max-width: 460px;
+  width: 100%;
+  padding: 40px 36px;
+  border-radius: var(--radius-xl);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.done-icon {
+  width: 72px;
+  height: 72px;
+  background: linear-gradient(135deg, var(--accent-gold), var(--accent-amber));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000;
+  margin-bottom: 8px;
+}
+.done-card h2 { font-size: 24px; }
+.done-card > p { color: var(--text-secondary); font-size: 14px; }
+.done-summary { width: 100%; margin-top: 8px; border-top: 1px solid var(--border-gold); padding-top: 16px; }
+.done-row { display: flex; justify-content: space-between; font-size: 14px; padding: 6px 0; color: var(--text-secondary); }
+.done-row strong { color: var(--text-primary); }
+.done-note { font-size: 12px; color: var(--text-muted); padding: 12px 16px; background: rgba(255,255,255,0.03); border-radius: var(--radius-md); width: 100%; }
+
+@media (max-width: 900px) {
+  .schedule-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .booking-steps { overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; -ms-overflow-style: none; }
+  .booking-steps::-webkit-scrollbar { display: none; }
+  .step-label { display: none; }
+  .schedule-grid > div { margin-bottom: 24px; }
+  .done-card { padding: 32px 20px; }
+}

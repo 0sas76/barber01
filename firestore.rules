@@ -1,0 +1,87 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---- HELPER FUNCTIONS ----
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function isOwner(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+
+    // ---- USERS ----
+    // Users can read their own document. Admins can read all.
+    // Users can create their own profile (with role=customer and 0 points)
+    // Users can update their own profile, but CANNOT change role or loyaltyPoints.
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if isOwner(uid) && 
+                    request.resource.data.role == 'customer' && 
+                    request.resource.data.loyaltyPoints == 0;
+      allow update: if isAdmin() || (isOwner(uid) &&
+                    !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'loyaltyPoints', 'totalVisits']));
+      allow delete: if isAdmin();
+    }
+
+    // ---- BARBERS ----
+    // Anyone logged in can read barbers (for booking flow).
+    // Only admins can write.
+    match /barbers/{barberId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // ---- SERVICES ----
+    // Anyone logged in can read services.
+    // Only admins can write.
+    match /services/{serviceId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // ---- HAIRSTYLES (Lookbook) ----
+    // Anyone logged in can read and like hairstyles.
+    // Only admins can create/delete/fully update.
+    match /hairstyles/{hairstyleId} {
+      allow read: if isAuthenticated();
+      allow create, delete: if isAdmin();
+      // Allow admins to update anything, but customers can only update 'likes'
+      allow update: if isAdmin() || (isAuthenticated() &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes']));
+    }
+
+    // ---- APPOINTMENTS ----
+    // Customers can create appointments for themselves and read their own.
+    // Customers can cancel their own appointments.
+    // Admins can read all and update status freely.
+    match /appointments/{appointmentId} {
+      allow read: if isAdmin() ||
+        (isAuthenticated() && resource.data.customerId == request.auth.uid);
+      allow create: if isAdmin() || 
+        (isAuthenticated() && request.resource.data.customerId == request.auth.uid);
+      allow update: if isAdmin() || 
+        (isAuthenticated() && 
+         resource.data.customerId == request.auth.uid && 
+         request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']) &&
+         request.resource.data.status == 'cancelled');
+      allow delete: if isAdmin();
+    }
+
+    // ---- SETTINGS ----
+    // Anyone logged in can read settings (e.g. to display open hours).
+    // Only admins can write.
+    match /settings/{docId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+  }
+}
